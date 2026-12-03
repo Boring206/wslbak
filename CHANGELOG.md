@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Built with Go 1.26.11 (was 1.26.10). Go 1.26.11 fixes a race in net/http's `MaxBytesReader`
+  that can crash an HTTP/1 server ([GO-2026-6859](https://pkg.go.dev/vuln/GO-2026-6859)). wslbak
+  runs no server, so it was not exposed; the update clears the weekly vulnerability check.
+
 ## 0.2.2
 
 Built with Go 1.26.10, for a correction to the certificate check of the webhook notification, and
