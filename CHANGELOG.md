@@ -10,6 +10,11 @@
   `ReverseProxy` on many trailers ([GO-2026-7052](https://pkg.go.dev/vuln/GO-2026-7052)). wslbak
   runs no server and sends one webhook request per run, so none of them could be reached in
   practice; the update clears the weekly vulnerability check.
+- The compression library klauspost/compress is at 1.20.5 (was 1.20.3). Its compressor chooses
+  some encodings differently, so a new backup is not byte for byte what 0.2.2 would write; it is the
+  same `.tar.gz` format, and every version of wslbak reads both. Its decompression fixes are for
+  damaged or unusual streams.
+- golang.org/x/sys, through which wslbak calls Windows, is at 0.51.0 (was 0.49.0).
 
 ## 0.2.2
 
