@@ -7,7 +7,7 @@ toolchain go1.26.12
 require (
 	github.com/klauspost/compress v1.20.5
 	github.com/klauspost/pgzip v1.3.0
-	github.com/mattn/go-runewidth v0.0.31
+	github.com/mattn/go-runewidth v0.0.33
 	golang.org/x/sys v0.51.0
 )
 
