@@ -1,19 +1,27 @@
 # Changelog
 
-## Unreleased
+## 0.2.3
 
-- Built with Go 1.26.12 (was 1.26.10). Go 1.26.11 fixes a race in net/http's `MaxBytesReader`
-  that can crash an HTTP/1 server ([GO-2026-6859](https://pkg.go.dev/vuln/GO-2026-6859)). Go
-  1.26.12 fixes three more in net/http: an HTTP/2 connection to an `https://` proxy pooled under the
-  target's address ([GO-2026-7049](https://pkg.go.dev/vuln/GO-2026-7049)), CPU use on a long
-  invalid hostname ([GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051)), and CPU use in
-  `ReverseProxy` on many trailers ([GO-2026-7052](https://pkg.go.dev/vuln/GO-2026-7052)). wslbak
-  runs no server and sends one webhook request per run, so none of them could be reached in
-  practice; the update clears the weekly vulnerability check.
-- The compression library klauspost/compress is at 1.20.5 (was 1.20.3). Its compressor chooses
+Built with Go 1.26.12, for corrections to the code that sends the webhook notification, and with
+newer versions of the libraries wslbak uses.
+
+- Go 1.26.12 (was 1.26.10) fixes two things in the code behind `--webhook`: a long invalid hostname
+  took excessive CPU time ([GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051)), and a connection
+  to an `https://` proxy could be reused as if it led to the target itself
+  ([GO-2026-7049](https://pkg.go.dev/vuln/GO-2026-7049)). Both take an unusual setting: a webhook
+  address with such a hostname, which only you can enter, or a proxy whose own address begins with
+  `https://` together with a webhook address that begins with `http://`. Two more fixes, in Go
+  1.26.11 and 1.26.12, are for servers ([GO-2026-6859](https://pkg.go.dev/vuln/GO-2026-6859),
+  [GO-2026-7052](https://pkg.go.dev/vuln/GO-2026-7052)), and wslbak is not one.
+- The compression library klauspost/compress is at 1.21.0 (was 1.20.3). Its compressor chooses
   some encodings differently, so a new backup is not byte for byte what 0.2.2 would write; it is the
-  same `.tar.gz` format, and every version of wslbak reads both. Its decompression fixes are for
-  damaged or unusual streams.
+  same `.tar.gz` format, and every version of wslbak reads both. The part that reads backups was
+  rewritten to be faster.
+- klauspost/pgzip, which compresses the backup on several cores, is at 1.3.1 (was 1.3.0). Of its
+  changes, one reaches wslbak: when writing had already failed, finishing the file now also stops
+  the library's own background work.
+- go-runewidth, which lines up the columns of the menu, is at 0.0.33 (was 0.0.31) and knows the
+  characters of Unicode 18.
 - golang.org/x/sys, through which wslbak calls Windows, is at 0.51.0 (was 0.49.0).
 
 ## 0.2.2
